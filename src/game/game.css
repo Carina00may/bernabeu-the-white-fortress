@@ -1,0 +1,345 @@
+#gameUI {
+  --bone: #f2ecde;
+  --navy: #101d30;
+  --brass: #d7bc85;
+  color: var(--bone);
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+#gameUI > * {
+  pointer-events: auto;
+}
+#gameUI button,
+#gameUI select,
+#gameUI input {
+  font: inherit;
+}
+#gameUI button,
+#gameUI select {
+  cursor: pointer;
+}
+#gameUI button:focus-visible,
+#gameUI select:focus-visible {
+  outline: 2px solid #d8bf81;
+}
+body.ingame .hero,
+body.ingame footer,
+body.ingame .viewLabel,
+body.ingame .hint,
+body.ingame .rail,
+body.ingame .location,
+body.ingame .sceneStatus,
+body.ingame #tourBar,
+body.ingame #tourLocation,
+body.ingame #tourPrompt,
+body.ingame .shade {
+  display: none !important;
+}
+body.ingame main {
+  flex: 1;
+}
+body.photo #gameUI {
+  display: none;
+}
+body.ingame #popover {
+  z-index: 10;
+}
+#program {
+  position: absolute;
+  left: clamp(16px, 3.5vw, 60px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(420px, calc(100% - 32px));
+  max-height: 94%;
+  overflow: auto;
+  background: #f2edde;
+  color: #16243a;
+  padding: 24px 26px 20px;
+  border-top: 5px solid #b39966;
+  box-shadow: 0 14px 50px #080e184a;
+}
+#program .folio,
+#program .byline,
+.matchBar small,
+#score small {
+  font:
+    600 10px/1.4 'Courier New',
+    monospace;
+  letter-spacing: 0.17em;
+}
+#program .folio {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #aaa18c;
+  padding-bottom: 12px;
+}
+#gameUI .dismiss {
+  background: none;
+  color: inherit;
+  border: 0;
+  font: 22px/1 sans-serif;
+  padding: 0 4px;
+}
+#program h2 {
+  font:
+    normal clamp(48px, 5vw, 73px) / 0.96 Georgia,
+    serif;
+  margin: 20px 0 7px;
+  letter-spacing: -0.065em;
+}
+#program h3 {
+  font: 600 17px/1.5 sans-serif;
+  letter-spacing: 0.12em;
+  margin: 0 0 18px;
+}
+#program label,
+#controls label {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 0;
+}
+#program select,
+#controls select,
+#controls input:not([type='range']) {
+  background: #fcf8ed;
+  color: #16243a;
+  border: 1px solid #bbb6a6;
+  border-radius: 2px;
+  padding: 5px 8px;
+  max-width: 69%;
+}
+#program .start {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #172940;
+  color: #fff4de;
+  border: 0;
+  padding: 13px 14px;
+  margin: 9px 0;
+}
+#program .plays {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+}
+#program .plays button {
+  padding: 10px 0;
+  text-align: left;
+  color: #22334a;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #bdb7a6;
+  font-size: 12px;
+}
+#program .byline {
+  margin: 17px 0 0;
+  letter-spacing: 0.06em;
+  color: #625e52;
+}
+#score {
+  position: absolute;
+  left: 3.5%;
+  top: 24px;
+  display: flex;
+  box-shadow: 0 2px 14px #0004;
+  background: #13223a;
+  align-items: stretch;
+}
+#score > * {
+  padding: 9px 12px;
+  display: grid;
+  place-items: center;
+}
+#score small {
+  background: #d1b881;
+  color: #152139;
+  letter-spacing: 0.04em;
+}
+#score strong {
+  background: #ece7d9;
+  color: #16243a;
+  font: 700 21px/1 monospace;
+}
+#score b {
+  font: 600 14px/1 Arial;
+}
+.matchBar {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #101d30ef;
+  padding: 8px 10px;
+  border: 1px solid #c4af814f;
+  max-width: 97%;
+  width: max-content;
+}
+.matchBar div {
+  padding: 0 12px 0 4px;
+}
+.matchBar small {
+  display: block;
+  color: var(--brass);
+  font-size: 8px;
+}
+.matchBar strong {
+  font-size: 13px;
+}
+.matchBar button,
+#controls button,
+.pk button {
+  background: #263852;
+  color: #f2ecde;
+  border: 1px solid #b5b8c137;
+  padding: 7px 10px;
+  border-radius: 2px;
+  font-size: 12px;
+}
+#controls,
+.pk {
+  position: absolute;
+  bottom: 86px;
+  right: 3.5%;
+  width: min(335px, 92%);
+  background: #101e31f5;
+  border: 1px solid #c5aa744d;
+  padding: 16px 18px;
+  max-height: 70%;
+  overflow: auto;
+}
+#controls h3,
+.pk h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+#controls .buttons {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+#controls input[type='range'],
+.pk input {
+  accent-color: #c8af78;
+  width: 58%;
+}
+.pk {
+  left: 3.5%;
+  right: auto;
+  bottom: 87px;
+}
+.pk label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  margin: 8px 0;
+}
+.pk output {
+  display: block;
+  color: #eed6a5;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.pk select {
+  background: #e4e2dc;
+  color: #17223a;
+}
+#gameUI .fanScarf {
+  position: absolute;
+  bottom: 17%;
+  left: 25%;
+  width: 50%;
+  padding: 10px;
+  background: repeating-linear-gradient(115deg, #e9e4d9 0 28px, #d0c5b3 29px 40px);
+  color: #18283d;
+  text-align: center;
+  letter-spacing: 0.23em;
+  font: bold 18px Georgia;
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+@media (max-width: 670px) {
+  .matchBar {
+    bottom: 6px;
+    gap: 2px;
+  }
+  .matchBar button {
+    padding: 6px;
+  }
+  .matchBar div {
+    display: none;
+  }
+  #controls,
+  .pk {
+    bottom: 55px;
+  }
+  #score {
+    top: 10px;
+  }
+  #program {
+    padding: 12px 17px;
+  }
+  #program h2 {
+    font-size: 43px;
+    margin-top: 10px;
+  }
+  #program h3 {
+    margin-bottom: 5px;
+  }
+  #program .plays button {
+    padding: 7px 0;
+  }
+  body.ingame nav {
+    gap: 6px;
+  }
+}
+@media (max-width: 520px) {
+  header nav {
+    overflow-x: auto;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  header nav button {
+    flex-shrink: 0;
+  }
+}
+#program .folio button {
+  border: 0;
+  background: none;
+  color: #28384b;
+  font: 23px/1 Arial;
+  padding: 3px 0 3px 9px;
+}
+.savedPhoto img {
+  width: 47%;
+  margin: 8px 2% 0 0;
+}
+body.ingame nav button.sel {
+  color: inherit;
+}
+body.ingame nav button.sel:after {
+  display: none;
+}
+body.ingame #matchEntry {
+  color: #dfc48d;
+  border-bottom: 2px solid #bda777;
+}
+body.ingame.gameWalk:not(.photo) #tourPrompt:not([hidden]) {
+  display: block !important;
+  bottom: 83px;
+}
+body.ingame.gameWalk #tourPanel {
+  z-index: 9;
+}

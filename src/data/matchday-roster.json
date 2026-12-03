@@ -1,0 +1,7 @@
+{
+  "source": "Original fictional exhibition squads",
+  "screeningPolicy": "content-policy.json",
+  "home": ["A. Valnera","I. Salcedo","L. Arven","N. Torval","M. Brial","R. Alceda","E. Sovel","F. Neral","D. Olvén","T. Miral","C. Ardena"],
+  "away": ["L. Calven","V. Ordel","S. Ambril","M. Lioren","T. Valez","N. Paredo","A. Sabril","C. Belvar","R. Nivelo","J. Corvil","D. Luredo"],
+  "numbers": [1,2,4,5,3,6,14,18,21,24,27]
+}

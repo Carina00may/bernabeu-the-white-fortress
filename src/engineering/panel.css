@@ -1,0 +1,131 @@
+.engineering .hero,
+.engineering .rail,
+.engineering .sceneStatus,
+.engineering .viewLabel,
+.engineering .location,
+.engineering .shade,
+.engineering main > .hint,
+.engineering body > footer,
+.engineering > footer {
+  display: none;
+}
+#engineering {
+  position: absolute;
+  left: 2.5%;
+  bottom: 4%;
+  width: min(310px, 90%);
+  background: #132332f2;
+  border: 1px solid #bac4cc59;
+  border-radius: 3px;
+  color: #e5eaf0;
+  padding: 20px;
+  box-shadow: 0 10px 35px #07101e44;
+  font: 13px/1.55 system-ui;
+}
+#engineering small {
+  letter-spacing: 0.2em;
+  color: #c4b18b;
+  font-size: 10px;
+}
+#engineering h2 {
+  margin: 3px 0 14px;
+  font:
+    500 24px/1.4 Georgia,
+    'Songti SC',
+    serif;
+}
+#engineering nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  height: auto;
+  border-bottom: 1px solid #80909d66;
+}
+#engineering nav button {
+  font-size: 12px;
+  padding: 7px 0;
+  color: #aab7bf;
+}
+#engineering nav [aria-pressed='true'] {
+  color: white;
+  border-bottom: 2px solid #d5be93;
+}
+#engineering label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+#engineering input {
+  accent-color: #d5c09b;
+  min-width: 0;
+  flex: 1;
+}
+#engineering select {
+  color: #e5ebef;
+  background: #203242;
+  padding: 4px;
+}
+#engineering section > div {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 7px 0;
+}
+#engineering section button {
+  border: 1px solid #8295a15c;
+  padding: 5px 11px;
+  border-radius: 2px;
+}
+#engineering p {
+  color: #c2cbd0;
+  font-size: 12px;
+}
+#engineering output {
+  display: block;
+  color: #dfcba3;
+  margin: 10px 0;
+}
+#engineering footer {
+  height: auto;
+  display: flex;
+  justify-content: space-between;
+  border: 0;
+  border-top: 1px solid #80909d66;
+  padding: 8px 0 0;
+  background: none;
+}
+#engineering footer button {
+  font-size: 12px;
+}
+.photo #engineering {
+  display: none;
+}
+@media (max-width: 700px) {
+  .engineering header nav {
+    overflow: auto;
+  }
+  #engineering {
+    padding: 12px;
+    bottom: 8px;
+  }
+}
+@media (max-width: 620px) {
+  header > nav {
+    min-width: 0;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  header > nav button {
+    white-space: nowrap;
+    flex: none;
+  }
+  header > .brand,
+  header > .headerTools {
+    flex: none;
+  }
+  #engineering {
+    max-height: 70%;
+    overflow: auto;
+  }
+}

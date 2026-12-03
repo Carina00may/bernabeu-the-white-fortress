@@ -1,0 +1,238 @@
+.heroActions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 26px;
+}
+.heroActions #enter {
+  background: transparent;
+  color: #faf6ec;
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid #adaba1;
+  border-radius: 0;
+}
+.heroActions #startTour {
+  pointer-events: auto;
+  background: #e3d3b4;
+  color: #202629;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 12px 18px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+}
+#tourBar,
+#tourLocation {
+  display: none;
+}
+.touring footer,
+.touring .viewLabel,
+.touring .location {
+  display: none;
+}
+.touring #tourBar {
+  display: flex;
+  align-items: center;
+  padding: 0 4%;
+  height: 74px;
+  background: #111a24;
+  border-top: 1px solid #ccc3;
+  gap: 18px;
+}
+.touring.photo #tourBar {
+  display: none;
+}
+.touring #tourLocation {
+  position: absolute;
+  top: 20px;
+  left: 4%;
+  display: grid;
+  gap: 4px;
+  padding: 11px 15px;
+  border-left: 2px solid #c3a477;
+  background: linear-gradient(90deg, #111c29ed, #111c2999);
+  color: #eee7d8;
+}
+.touring.photo #tourLocation {
+  display: none;
+}
+#tourLocation small,
+#tourBar small {
+  font: 9px sans-serif;
+  color: #d9bf91;
+  letter-spacing: 0.19em;
+}
+#tourLocation strong {
+  font:
+    24px 'Songti SC',
+    serif;
+}
+#tourLocation span {
+  font-size: 11px;
+  color: #c6c8ca;
+}
+#tourBar > div {
+  margin-right: auto;
+  display: grid;
+  gap: 4px;
+}
+#tourBar strong {
+  font:
+    19px 'Songti SC',
+    serif;
+  letter-spacing: 0.08em;
+}
+#tourBar button,
+#tourPanel button {
+  font-size: 13px;
+  border: 1px solid #aeb9c03c;
+  padding: 8px 12px;
+  border-radius: 3px;
+}
+#tourBar b,
+kbd {
+  font: 10px monospace;
+  color: #d7be93;
+  margin-left: 7px;
+}
+#tourPanel {
+  position: absolute;
+  z-index: 5;
+  top: 16%;
+  left: 4%;
+  background: #142130f5;
+  color: #e7e4dc;
+  border: 1px solid #a5a49a66;
+  padding: 18px;
+  width: min(320px, 82vw);
+  max-height: 78%;
+  overflow: auto;
+  box-shadow: 0 12px 45px #0004;
+}
+.tourTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+.tourTitle h3 {
+  font:
+    21px 'Songti SC',
+    Georgia,
+    serif;
+  margin: 0;
+}
+.tourTitle button {
+  border: 0 !important;
+  padding: 0 5px !important;
+  font-size: 20px !important;
+}
+#tourPanel p {
+  line-height: 1.65;
+  color: #c4cbd0;
+  font-size: 13px;
+}
+#tourPanel button {
+  margin: 2px;
+}
+#tourPanel input,
+#tourPanel select {
+  background: #0e1924;
+  border: 1px solid #55606b;
+  padding: 7px;
+  color: #edede9;
+  border-radius: 2px;
+  max-width: 65%;
+}
+#tourPanel label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  margin: 12px 0;
+}
+#tourPanel h4 {
+  margin: 13px 0 4px;
+}
+.cutMap {
+  width: 100%;
+  background: #1c2b3c;
+}
+.floorTabs {
+  display: flex;
+}
+.floorTabs button {
+  flex: 1;
+  padding: 5px !important;
+}
+.tourList {
+  display: flex;
+  flex-wrap: wrap;
+}
+#passCanvas {
+  width: 100%;
+  height: auto;
+}
+.touring #tourPrompt {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  background: #112031e8;
+  color: #f4e3c1;
+  border: 1px solid #ad9670;
+  border-radius: 4px;
+  padding: 9px 14px;
+  font-size: 13px;
+}
+.touring .hint {
+  font-size: 0;
+}
+.touring .hint:after {
+  content: 'WASD 行走　·　Shift 快走　·　拖动环顾';
+  font-size: 11px;
+}
+@media (max-width: 680px) {
+  .touring #tourBar {
+    gap: 3px;
+    height: 62px;
+    padding: 0 8px;
+  }
+  #tourBar button {
+    font-size: 11px;
+    padding: 7px 4px;
+  }
+  .touring #tourLocation {
+    left: 10px;
+    top: 8px;
+    padding: 7px;
+  }
+  #tourLocation strong {
+    font-size: 16px;
+  }
+  .touring .hint {
+    display: none;
+  }
+  .touring #tourPanel {
+    left: 10px;
+  }
+  .brand span {
+    display: none;
+  }
+  nav {
+    gap: 8px;
+  }
+  nav button {
+    font-size: 11px;
+  }
+}
+#tourPanel[data-open='ticket'] {
+  width: min(448px, 84vw);
+}
+body.photo #toast {
+  display: none;
+}
