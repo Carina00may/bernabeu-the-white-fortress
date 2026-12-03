@@ -3,6 +3,8 @@
 
 ![黄昏里的银色球场，屋面开口下露出草坪](screenshots/01-exterior.jpg)
 
+[进入在线球场](https://carina00may.github.io/bernabeu-the-white-fortress/)　·　[观看实机主片（MP4）](https://github.com/Carina00may/bernabeu-the-white-fortress/releases/download/v1.0.0/White-Fortress-Landscape.mp4)
+
 比赛转播通常从草坪开始。这趟参观从街角开始。绕过银色百叶，穿过西侧检票大厅，在顶层看台找一个座位，再下到球场底部看看比赛结束后草坪去了哪里。这是一座用代码搭建、由 AI 辅助开发的数字球场。
 
 ## 走进建筑

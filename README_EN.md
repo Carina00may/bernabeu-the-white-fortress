@@ -4,6 +4,8 @@
 
 ![The silver stadium seen above the streets](screenshots/01-exterior.jpg)
 
+[Visit the stadium](https://carina00may.github.io/bernabeu-the-white-fortress/) · [Download the showcase film (MP4)](https://github.com/Carina00may/bernabeu-the-white-fortress/releases/download/v1.0.0/White-Fortress-Landscape.mp4)
+
 A match broadcast begins on the pitch. This visit begins outside. Circle the louvred façade, enter the west gate and follow the route from the dressing room to the stands. The stadium, its rooms and its soundscape are generated in the browser with TypeScript, Three.js, Canvas and Web Audio.
 
 ## Inside the stadium
