@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101721"><title>Bernabéu — The White Fortress</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141d2b'/%3E%3Ctext x='6' y='25' fill='%23e5d4ac' font-size='26'%3EB%3C/text%3E%3C/svg%3E">  <script type="module" crossorigin src="./assets/index-CjNh-sb4.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/boot-CO-In0sG.js">
+</head>
+<body>
+<style>#loading{position:fixed;inset:0;z-index:100;background:#101925;color:#ede7d8;display:grid;place-content:center;text-align:center;font:16px system-ui}#loading[hidden]{display:none}#loading b{font:normal clamp(38px,7vw,80px) Georgia;letter-spacing:.04em}#loadStatus{font-size:13px;margin-top:20px}#retry{color:inherit;border:1px solid;padding:9px}</style>
+<section id="loading" role="status"><b>BERNABÉU</b><p id="loadStatus">正在连接球场</p><button hidden id="retry">重新载入</button></section>
+<div id="prologue" hidden><div><strong>BERNABÉU</strong><small>THE WHITE FORTRESS</small><p>伯纳乌 · 白色殿堂</p></div><button id="introAudio">开启环境声</button><button id="skipIntro">跳过开场 ↗</button></div>
+<aside id="residence" hidden aria-label="欣赏控制"><span></span><button id="pauseRoute" hidden>暂停</button><button id="hideStay">净屏 H</button><button id="endStay">结束欣赏</button></aside>
+<button id="restoreStay" hidden>恢复界面</button>
+
+<header><a class="brand" href="#" aria-label="返回建筑总览"><svg viewBox="0 0 48 38" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 15 Q4 7 24 4 Q43 5 45 12 L42 23 Q28 33 8 30 Z M3 15 Q19 20 45 12 M5 20 Q22 25 44 16 M6 25 Q25 28 43 20 M9 30 Q26 34 40 27 M8 11 Q27 15 42 10"/></svg><b>BERNABÉU</b><span>THE WHITE FORTRESS</span></a>
+<nav aria-label="作品目录"><button id="explore"><small>EXPLORE</small>探索</button><button id="matchEntry"><small>MATCHDAY</small>比赛日</button><button id="heritage"><small>HERITAGE</small>历史与荣誉</button><button id="engineeringEntry"><small>ENGINEERING</small>建筑工程</button><button id="moments"><small>SPECIAL MOMENTS</small>特殊时刻</button><button id="madrid"><small>MY MADRID</small>我的马德里</button><button id="settings"><small>SETTINGS</small>设置</button></nav>
+<div class="headerTools"><button id="sound" title="环境音量"></button><button id="full" title="全屏"></button></div></header>
+<main>
+<div id="stage" tabindex="0" aria-label="可拖动旋转的伯纳乌三维模型"></div><div class="shade"></div>
+<div class="location"><i></i> MADRID, ESPAÑA</div>
+<div class="sceneStatus"><span id="envLabel"></span><span class="sep"></span><button id="environment">环境设置</button></div>
+<section class="hero"><div class="eyebrow"><em></em> THE WHITE FORTRESS</div><h1>BERNABÉU</h1><p>伯纳乌<span>·</span>白色殿堂</p><div class="heroActions"><button id="startTour">开始参观 <span>↗</span></button><button id="enter">进入草坪</button><button id="stay">再待一会儿</button></div></section>
+<button hidden id="westGate">E　进入西侧检票大厅</button><div id="tourLocation"></div><button id="tourPrompt" data-tour="use" hidden></button><aside id="tourPanel" hidden></aside><div class="rail" aria-label="场景工具"></div><div id="popover" hidden></div>
+<div class="viewLabel"><span class="cross">⌖</span><span id="shotLabel">建筑全景</span><span class="sep"></span><span id="coordinates">40°27′11″N &nbsp; 3°41′18″W</span></div>
+<div class="hint">拖动旋转<span>·</span>滚轮缩放</div>
+</main>
+<footer><div class="galleryTitle"><small>VIEWPOINTS</small><h2>镜头视廊</h2></div><div id="gallery"></div><button id="more" title="全部机位">＋</button></footer><section id="tourBar"><div><small>VISITOR PASS</small><strong>参观手册</strong></div><button data-tour="map">楼层地图 <kbd>M</kbd></button><button data-tour="ticket">我的门票 <b id="tourCount">0 / 12</b></button><button data-tour="cinema">▷ 入场仪式</button></section>
+<button id="restorePhoto" hidden>恢复界面</button><div id="photoTools" hidden><select id="photoPreset" aria-label="摄影机位"><option value="">切换机位</option><option value="facade">外立面</option><option value="aerial">航拍</option><option value="pitch">草坪中央</option><option value="goal">球门后方</option><option value="upper">顶层看台</option><option value="suite">VIP 包厢</option><option value="passage">球员通道</option><option value="cups">荣誉厅</option><option value="sunset">屋顶日落</option><option value="europe">欧洲之夜</option><option value="empty">凌晨看台</option><option value="storm">雨夜建筑</option><option value="plant">地下草坪</option></select><label>画幅 <select id="format"><option value="16:9">横版</option><option value="9:16">竖版</option><option value="1:1">方形</option></select></label><label>焦距 <input id="lens" type="range" min="0.8" max="2.2" step=".05" value="1"></label><button id="drift" aria-pressed="false">缓慢运镜</button><button id="freeze" aria-pressed="false">暂停时间</button><button id="resetPhoto">复位</button><button id="save">导出 4K</button><button id="back">返回界面</button></div>
+<div id="toast" role="status"></div><script>window.addEventListener('error',function(e){if(e.target instanceof HTMLScriptElement){document.getElementById('loadStatus').textContent='启动文件未能载入，请检查连接。';var b=document.getElementById('retry');b.hidden=false;b.onclick=function(){location.reload()}}},true)</script></body></html>
