@@ -24,8 +24,8 @@ function display(g: T.Group, x: number, z: number, w: number, d: number, height:
   box(g, x, 0.856, z, w, 0.026, d, m.gold);
   box(g, x, 0.884, z, w * 0.97, 0.034, d * 0.97, m.walnut);
   for (const s of [-1, 1]) {
-    box(g, x + s * w * 0.49, 0.9 + height / 2, z, 0.018, height, d, m.glass);
-    box(g, x, 0.9 + height / 2, z + s * d * 0.49, w, height, 0.018, m.glass);
+    box(g, x + s * w * 0.49, 0.9 + height / 2, z, 0.018, height, d * .98 - .018, m.glass);
+    box(g, x, 0.9 + height / 2, z + s * d * 0.49, w * .98 - .018, height, 0.018, m.glass);
   }
   box(g, x, 0.91 + height, z, w, 0.028, d, m.glass);
   for (const a of [-1, 1])
@@ -410,13 +410,13 @@ export function furnish(l: Layout) {
   for (let i = 0; i < 18; i++) {
     const x = -17 + i * 2,
       y = slope(x);
-    box(t, x, y - 0.09, 0, 2.02, 0.18, 4.12, m.carpet).rotation.z = -0.022;
+    box(t, x, y - 0.09, 0, 2 / Math.cos(.022), 0.18, 4.12, m.carpet).rotation.z = -0.022;
     const h = Math.min(3.45, 2.53 + Math.max(0, 7 - x) * 0.095);
     for (const side of [-1, 1]) {
-      box(t, x, y + h / 2, side * 2.04, 2.01, h, 0.12, i % 3 === 0 ? m.blue : m.navy);
+      box(t, x, y + h / 2, side * 2.04, 2, h, 0.12, i % 3 === 0 ? m.blue : m.navy);
       box(t, x, y + 0.17, side * 1.968, 2, 0.085, 0.016, m.gold);
     }
-    box(t, x, y + h, 0, 2.01, 0.15, 4.12, m.ink);
+    box(t, x, y + h, 0, 2, 0.15, 4.12, m.ink);
     if (i % 2 === 0) {
       box(t, x, y + h - 0.09, 0, 0.12, 0.04, 3.81, m.lamp);
       for (const s of [-1, 1]) box(t, x, y + h / 2, s * 1.96, 0.12, h, 0.065, m.steel);

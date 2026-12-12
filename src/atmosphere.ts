@@ -12,7 +12,7 @@ export function atmosphere(scene:T.Scene,renderer:T.WebGLRenderer){
   const dome=new T.Mesh(new T.SphereGeometry(2400,40,20),new T.ShaderMaterial({
     side:T.BackSide,depthWrite:false,fog:false,
     uniforms:{windTime:{value:0},zenith:{value:new T.Color(settings.dusk.sky)},horizon:{value:new T.Color(settings.dusk.haze)}},
-    vertexShader:'varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    vertexShader:'varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w;}',
     fragmentShader:`varying vec3 dir;uniform vec3 zenith,horizon;uniform float windTime;
     float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     float noise(vec2 p){vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);
@@ -28,7 +28,7 @@ export function atmosphere(scene:T.Scene,renderer:T.WebGLRenderer){
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     }`
-  }));dome.name='Atmosphere';scene.add(dome);
+  }));dome.renderOrder=-10;dome.frustumCulled=false;dome.name='Atmosphere';scene.add(dome);
   // A generated latitude-longitude environment gives the brushed steel broad sky and ground reflections.
   const w=512,h=256,pixels=new Float32Array(w*h*4);
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
@@ -59,7 +59,7 @@ export function atmosphere(scene:T.Scene,renderer:T.WebGLRenderer){
   const bulbs=new T.BufferGeometry();bulbs.setAttribute('position',new T.Float32BufferAttribute(emitterPositions,3));
   const flares=new T.PointsMaterial({map:new T.CanvasTexture(spark),size:3.4,transparent:true,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false});
   const lamps=new T.Points(bulbs,flares);scene.add(lamps);
-  const sunGoal=new T.Vector3();let shadowTick=0;
+  const sunGoal=new T.Vector3();
 
   const fog=new T.FogExp2(settings.dusk.haze,.0017);scene.fog=fog;
   const count=2200,rainData=new Float32Array(count*6);
@@ -81,7 +81,7 @@ export function atmosphere(scene:T.Scene,renderer:T.WebGLRenderer){
     for(const flood of floods)flood.intensity=section?0:(night*(mode==='match'?6500:3200)+closed*1700)*matchLight;
     const angle=mode==='dawn'?[185,48,-100]:mode==='day'?[144,240,110]:mode==='dusk'?[-120,91,210]:[-100,130,190];
     sunGoal.set(angle[0],angle[1],angle[2]);
-    if(sun.position.distanceToSquared(sunGoal)>.02){sun.position.lerp(sunGoal,f);if(++shadowTick%12===0)renderer.shadowMap.needsUpdate=true;}
+    if(sun.position.distanceToSquared(sunGoal)>.02){sun.position.lerp(sunGoal,f);renderer.shadowMap.needsUpdate=true;}
 
     scene.environmentIntensity=T.MathUtils.lerp(scene.environmentIntensity,s.env,f);fog.color.copy(u.horizon.value);fog.density=.00105+wet*.00155;
     const roofPhase=closed*closed*(3-2*closed);

@@ -72,7 +72,7 @@ export function buildShell() {
   const group=new T.Group();group.name='Envolvente de acero · cubierta móvil';
   const fixings:T.InstancedMesh[]=[];
   const cutParts:T.Object3D[]=[];
-  const satin=steel(0xb5c2ce,.78,.30), edge=steel(0xdce2e5,.69,.23), soffit=steel(0x4d5a67,.54,.44);
+  const satin=steel(0xb5c2ce,.78,.30), edge=steel(0xcbd2d5,.58,.42), soffit=steel(0x727f88,.48,.51);
   const panel=steel(0x9ca8b3,.64,.38), seam=steel(0x95a1aa,.55,.46);
   // Mipmapped standing seams retain their density at street scale without shimmering in aerial views.
   const sheet=document.createElement('canvas');sheet.width=1024;sheet.height=64;
@@ -138,12 +138,12 @@ export function buildShell() {
       if(row%4===0){
         for(let j=0;j<12;j++){
           const t=start+(end-start)*(j+.45*(row%8===0?1:0))/12;
-          rod(blade(t,h+.06/rows,-.17),blade(t,h+.64/rows,.194,h),.045,frame);
+          rod(blade(t,h+.06/rows,-.17),blade(t,h+.59/rows,.11,h),.045,frame);
         }
       }
     }
     faces.addTo(g,satin);lips.addTo(g,edge);undersides.addTo(g,soffit);
-    stack.strip(count,i=>[envelope(angle(i),0,-2.2),envelope(angle(i),1,-2.2)]);stack.addTo(g,frame);
+    for(let band=0;band<12;band++)stack.strip(count,i=>[envelope(angle(i),band/12,-2.2),envelope(angle(i),(band+1)/12,-2.2)]);stack.addTo(g,frame);
     function base(t:number,y:number,dr=0){
       const p=outline(t,97+dr,109.7+dr,3.45);p.y=y;return p;
     }
@@ -303,7 +303,7 @@ export function buildShell() {
     const start=-55-6*(1-fraction);
     for(const {panels,trusses} of trains){
       panels.forEach((h,i)=>{h.position.set(0,56.18+(i%2)*rise,start+i*spacing);h.rotation.x=(i%2?1:-1)*angle});
-      trusses.forEach((g,i)=>g.position.set(0,56.18,start+2*i*spacing));
+      trusses.forEach((g,i)=>g.position.set(0,56.18,start+2*i*spacing-(i===5?.34:0)));
     }
   }
   function setNight(level:number){
@@ -314,7 +314,7 @@ export function buildShell() {
     edge.emissive.setHex(0xceebff);edge.emissiveIntensity=.012+n*.32;
   }
   setRoof(0);setNight(0);
-  return {group,setRoof,setNight,nearby(eye:T.Vector3){
-    for(const plate of fixings){const bounds=plate.boundingSphere!;plate.visible=bounds.center.distanceTo(eye)<bounds.radius+36;}
+  return {group,setRoof,setNight,nearby(eye:T.Vector3, fullDetail=false){
+    for(const plate of fixings){const bounds=plate.boundingSphere!;plate.visible=fullDetail || bounds.center.distanceTo(eye)<bounds.radius+(plate.visible?40:32);}
   },setSection:(enabled:boolean)=>cutParts.forEach(o=>o.visible=!enabled)};
 }

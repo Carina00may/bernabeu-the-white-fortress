@@ -48,27 +48,30 @@ export class Cameras{
   face(aim:T.Vector3){this.camera.lookAt(aim);const d=this.camera.getWorldDirection(new T.Vector3());this.yaw=Math.atan2(-d.x,-d.z);this.pitchAngle=Math.asin(d.y);}
   private lookMode(){return this.walk||!!views[this.key].inside}
   resize(w:number,h:number){this.width=w;this.height=h;this.camera.aspect=w/h;this.projection();}
-  private projection(){const w=this.width,h=this.height;this.camera.zoom=this.key==='overview'||this.key==='aerial'?Math.min(1,Math.max(.37,w/h/1.38)):1;this.camera.setViewOffset(w,h,-w*(w<700?0:.105)*this.offset,(w<700?h*.1:h*.015)*this.offset,w,h);}
+  private projection(){const w=this.width,h=this.height;
+    const interior=this.walk || views[this.key]?.inside;
+    const radius=this.camera.position.length();
+    this.camera.near=interior?.12:T.MathUtils.clamp((radius-138)*.017,.22,3);
+    this.camera.far=this.key==='tour' && radius<120 ? 1600 : 3600;
+    this.camera.zoom=this.key==='overview'||this.key==='aerial'?Math.min(1,Math.max(.37,w/h/1.38)):1;this.camera.setViewOffset(w,h,-w*(w<700?0:.105)*this.offset,(w<700?h*.1:h*.015)*this.offset,w,h);}
   go(key:string,walking=false){
     const dest=views[key];if(!dest)return;
     if(document.pointerLockElement)document.exitPointerLock();this.keys.clear();this.forwardSpeed=this.sideSpeed=0;this.drag=false;
     const previous=this.key,oldInside=views[previous].inside;this.key=key;this.walk=walking;if(walking)this.zone=key as WalkZone;this.auto=false;
     this.controls.enabled=false;this.fovStart=this.camera.fov;
     const start=this.camera.position.clone(),heading=this.camera.getWorldDirection(new T.Vector3()),target=v(dest.pos),aim=v(dest.aim);
-    // A free-flight interpolation out of a furnished room passes through its ceiling.
-    // Land directly at the requested viewpoint when leaving an interior tour.
-    if(previous==='tour'||previous==='match'){
+    // Use a cut for a preset flight whose segment would enter the stadium envelope.
+    // The actual walk-in route and the authored prologue are driven separately.
+    const crossesShell=!dest.inside && !oldInside && Array.from({length:15},(_,i)=>
+      start.clone().lerp(target,(i+1)/16)).some(p=>p.y<66 &&
+        (Math.abs(p.x)/113)**3.45+(Math.abs(p.z)/125)**3.45<1);
+    if(previous==='tour'||previous==='match'||!!oldInside!==!!dest.inside||crossesShell){
       this.camera.position.copy(target);this.controls.target.copy(aim);
       this.camera.fov=dest.fov||36;this.progress=1;this.offset=key==='overview'?1:0;
       this.controls.enabled=!this.lookMode();this.face(aim);this.projection();return;
     }
     const oldTarget=this.controls.target.clone();if(oldInside || previous==='plaza')oldTarget.copy(start).addScaledVector(heading,30);
     this.route=[start];this.aims=[oldTarget];this.duration=1.25;
-    if(!!oldInside!==!!dest.inside){
-      this.route.push(new T.Vector3(10,159,12));this.aims.push(new T.Vector3(0,12,-6));this.duration=2.4;
-      if(dest.inside){this.route.push(new T.Vector3(5,50,8));this.aims.push(new T.Vector3(-6,9,-20));}
-      else {this.route.splice(1,0,new T.Vector3(5,49,8));this.aims.splice(1,0,new T.Vector3(0,20,-5));}
-    }
     this.route.push(target);this.aims.push(aim);this.progress=0;
   }
   private legal(x:number,z:number){

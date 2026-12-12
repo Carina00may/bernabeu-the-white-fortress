@@ -4,7 +4,7 @@
 
 ![The silver stadium seen above the streets](screenshots/01-exterior.jpg)
 
-[Visit the stadium](https://carina00may.github.io/bernabeu-the-white-fortress/) · [Download the showcase film (MP4)](https://github.com/Carina00may/bernabeu-the-white-fortress/releases/download/v1.0.0/White-Fortress-Landscape.mp4)
+[Visit the stadium](https://carina00may.github.io/bernabeu-the-white-fortress/) · [Download the showcase film (MP4)](https://github.com/Carina00may/bernabeu-the-white-fortress/releases/download/v1.0.1/White-Fortress-Landscape.mp4)
 
 A match broadcast begins on the pitch. This visit begins outside. Circle the louvred façade, enter the west gate and follow the route from the dressing room to the stands. The stadium, its rooms and its soundscape are generated in the browser with TypeScript, Three.js, Canvas and Web Audio.
 
@@ -34,3 +34,12 @@ The primary test environment is desktop Chrome with WebGL 2 and hardware acceler
 [Development](CONTRIBUTING.md) · [Asset permissions](ASSET_LICENSES.md) · [Reference sources](docs/references.md)
 
 An independent, unofficial, AI-assisted fan artwork. There is no affiliation, endorsement, sponsorship or license from Real Madrid CF or competition organisers.
+
+## Frame capture
+
+With the local dev server running, use the recorder below. Set CHROME_PATH and FFMPEG if the executables are outside their default paths. Frames advance in 1/30 s steps. The recorder writes H.264 clips and the interaction panels separately. Press Escape on a capture page to return to the normal visit.
+
+```sh
+node scripts/capture-film.mjs landscape ./footage 1
+node scripts/capture-film.mjs portrait ./footage 18
+```

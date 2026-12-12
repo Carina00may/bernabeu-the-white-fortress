@@ -7,6 +7,12 @@ function fail(message:string) {
 }
 document.getElementById('retry')!.onclick = () => location.reload();
 window.addEventListener('vite:preloadError', () => fail('场景文件未能载入，请检查连接并重试。'));
+const params=new URLSearchParams(location.search);
+if(params.get('capture')==='1'){
+  let seed=(Number(params.get('seed'))||1947)>>>0;
+  Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  document.body.classList.add('capture');
+}
 await progress('正在读取球场场景');
 try {
   await import('./main');

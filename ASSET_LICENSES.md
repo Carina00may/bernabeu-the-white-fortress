@@ -15,3 +15,5 @@
 | CC0、CC BY、另行取得专有许可的媒体 | 本版未选用这些类别的外部媒体。 |
 
 英文：The MIT grant covers the project's original software. Reference photography, competition footage and commercial recordings are excluded. Project screenshots may accompany this project and its adaptations with credit. No trademark, image or architectural rights are granted by the contributors.
+
+1.0.1 展示截图与两版视频均来自本项目 WebGL 画面。配乐为本次原创合成器乐，环境声音轨取自本项目的 Web Audio 采集。录屏使用独立的示例访客，不含真实个人资料。

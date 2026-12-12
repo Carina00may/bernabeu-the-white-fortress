@@ -46,7 +46,7 @@ export const m = {
     depthWrite: false,
     metalness: 0.18,
     roughness: 0.12,
-    side: T.DoubleSide,
+    side: T.FrontSide,
   }),
   lamp: new T.MeshBasicMaterial({ color: '#fff1d3' }),
   green: new T.MeshBasicMaterial({ color: '#8fcca0' }),

@@ -7,7 +7,7 @@ import type { createTour } from '../tour/tour';
 import type { buildBowl } from '../bowl';
 import { Ambience } from '../audio';
 import { stadiumArt } from '../tour/objects';
-import { savePass } from '../tour/pass';
+import { savePass,savePhoto } from '../tour/pass';
 import { approvedCaption } from '../integration';
 import { matchday } from '../matchday';
 import { matchWorld, type Shot, type GameMode } from './world';
@@ -524,10 +524,7 @@ export function experience(
     if (k === 'save') {
       const thumbnail=h.save();if(!thumbnail)return;
       try {
-        localStorage.setItem(
-          'bernabeu.match.photos',
-          JSON.stringify([thumbnail, ...readPhotos()].slice(0, 6)),
-        );
+        savePhoto(thumbnail);
         souvenir('球场摄影作品');
       } catch {
         h.toast('照片已导出，本地收藏空间不足');

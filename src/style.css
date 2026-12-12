@@ -36,3 +36,6 @@ body.cinematic header,body.cinematic footer,body.cinematic #tourBar,body.cinemat
   header nav button{flex-shrink:0}
   .brand span{display:none}
 }
+
+body.capture #stage {position:fixed;inset:0;width:100vw;height:100vh;margin:0}
+body.capture header,body.capture footer,body.capture main>*:not(#stage),body.capture #toast,body.capture #tourBar,body.capture #matchUI,body.capture #engineeringPanel {visibility:hidden}

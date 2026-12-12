@@ -403,9 +403,11 @@ export function buildBowl(){
   }
   const farGeometry=distantSeat.mesh(seatModel.material).geometry
   let farSeats:boolean|undefined;
-  function setDistance(distance:number){
-    if(farSeats===(distance>205))return;farSeats=distance>205;
-    seatBlocks.forEach(block=>block.geometry=distance>205?farGeometry:seatModel.geometry)
+  function setDistance(distance:number, fullDetail=false){
+    const next=!fullDetail && distance>(farSeats?195:215);
+    if(farSeats===next)return;
+    farSeats=next;
+    seatBlocks.forEach(block=>block.geometry=next?farGeometry:seatModel.geometry)
   }
   update(0,0,0)
   return {group,terraceGroups,grass,slab,pitchKit,screenAssembly,seats,ripple,caption(value:string){if(modes[1]!==value){modes[1]=approvedCaption(value);previous=-1;}},update,setDistance,setSection,seatPosition(index:number){if(!Number.isInteger(index)||index<0||index>=instance.count)return;return new T.Vector3(seats[index*5],seats[index*5+1],seats[index*5+2]);}}

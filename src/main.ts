@@ -1,3 +1,4 @@
+import {captureMode,captureDimensions,installCapture,type Pose} from './capture';
 import {progress} from './boot';
 import {loadPass} from './tour/pass';
 import {chamartin} from './history';
@@ -73,7 +74,7 @@ let saved={mode:mode as LightMode,rain,roof:roofTarget,screen,volume:audio.volum
 const game=experience(scene,cameras,tour,bowl,audio,{
   enter(){saved={mode,rain,roof:roofTarget,screen,volume:audio.volume,quality};chooseView('upper');screen=1;roofTarget=0;rain=false;},
   exit(){mode=saved.mode;rain=saved.rain;screen=saved.screen;quality=saved.quality;renderer.shadowMap.enabled=quality!=='low';resize();void audio.set(saved.volume).then(sync);chooseView('overview');roofTarget=saved.roof;},
-  light(v){mode=v as LightMode;},quality(v){quality=v;renderer.shadowMap.enabled=v!=='low';resize();},
+  light(v){mode=v as LightMode;},quality(v){if(captureMode)return;quality=v;renderer.shadowMap.enabled=v!=='low';resize();},
   roof(v){roofTarget=v;},rain(v){rain=v;},photo:()=>togglePhoto(),save:()=>save(true),toast
 });
 let previousMoment:{mode:LightMode,rain:boolean,roof:number}|undefined;
@@ -85,7 +86,7 @@ $('#engineeringEntry').onclick=e=>{
   if(game.active)game.exit();chooseView('overview');close();cameras.controls.enabled=false;cameras.suspended=true;
   engineer??=engineering(scene,renderer,bowl,shell,{
     section:v=>tour.section(v),photo:()=>togglePhoto(),roof:()=>roof,
-    setRoof:v=>{roof=roofTarget=v;shell.setRoof(v*v*(3-2*v));},
+    setRoof:v=>{if(roof!==v)renderer.shadowMap.needsUpdate=true;roof=roofTarget=v;shell.setRoof(v*v*(3-2*v));},
     leave:()=>{pendingMatch=false;cameras.suspended=false;chooseView('overview');}
   });engineer.enter();$('#engineeringEntry').classList.add('sel');
 };
@@ -101,7 +102,7 @@ $('#matchEntry').onclick=e=>{e.stopPropagation();close();game.open();};
 document.addEventListener('keydown',e=>{if(!engineer?.active&&!game.active&&e.code==='KeyE'&&cameras.walk&&cameras.camera.position.distanceTo(new T.Vector3(0,1.84,41.5))<3)game.begin('penalty');});
 let last=performance.now(),toastTimer=0;
 function toast(msg:string){$('#toast').textContent=msg;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=window.setTimeout(()=>$('#toast').classList.remove('show'),2100);}
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,quality==='high'?1.65:quality==='medium'?1.12:.75));renderer.setSize(w,h,false);cameras.resize(w,h);renderer.shadowMap.needsUpdate=true;}
+function resize(){const [w,h]=captureMode?captureDimensions():[stage.clientWidth,stage.clientHeight];renderer.setPixelRatio(captureMode?1:Math.min(devicePixelRatio,quality==='high'?1.65:quality==='medium'?1.12:.75));renderer.setSize(w,h,false);cameras.resize(w,h);renderer.shadowMap.needsUpdate=true;}
 new ResizeObserver(resize).observe(stage);resize();
 const thumbs=['overview','facade','aerial','pitch','upper'];
 $('#gallery').innerHTML=thumbs.map((k)=>'<button class="thumb" data-view="'+k+'"><img src="./views/'+k+'.jpg" alt=""><span>'+views[k].label+'</span></button>').join('');
@@ -362,21 +363,44 @@ function presentationCamera(active:T.PerspectiveCamera,dt:number){
   artCamera.updateProjectionMatrix();return artCamera;
 }
 
-function frame(now:number){
-  if(contextLost || document.hidden || (session?.eco && now-last<1000/24-1)){requestAnimationFrame(frame);return;}
+const captureCamera=new T.PerspectiveCamera();
+function frame(now:number,pose?:Pose){
+  if(!captureMode && (contextLost || document.hidden || (session?.eco && now-last<1000/24-1))){requestAnimationFrame(frame);return;}
 
-  const realDt=Math.min((now-last)/1000,.09),dt=(photo&&frozen)||session?.paused?0:realDt;last=now;elapsed+=dt;frames++;
-  if(roofTarget!==roof){roof=T.MathUtils.clamp(roof+Math.sign(roofTarget-roof)*Math.min(Math.abs(roofTarget-roof),dt/5.2),0,1);shell.setRoof(roof*roof*(3-2*roof));if(frames%15===0||roof===roofTarget)renderer.shadowMap.needsUpdate=true;}
-  if(engineer?.active){engineer.tick(dt);if(pendingMatch&&engineer.ready){engineer.leave();game.open()}}else if(game.active)game.tick(dt);else cameras.update(session?.paused?0:realDt,photo||cut||!!session);const activeCamera=engineer?.active?engineer.camera:cameras.camera,eye=activeCamera.position;city.group.visible=!(Math.abs(eye.x)<99 && Math.abs(eye.z)<105 && eye.y<48);
-  if(engineer?.active)city.group.visible=false;
-  $('#westGate').hidden=!atWestGate();shell.nearby(eye);
-  bowl.setDistance(eye.length());const {night,wet}=env(mode,rain,dt,activeCamera,roof,cut,tour.active&&!['sky','stands','touch','suite'].includes(tour.zone),game.lighting);tour.update(dt,night,wet);shell.group.visible=bowl.group.visible= !tour.enclosed && !historic?.visible;shell.setNight(night);city.update(night,wet);bowl.update(elapsed,screen,night);
-  const p=activeCamera.position;audio.update(wet*(Math.abs(p.x)<38&&Math.abs(p.z)<55&&p.y<55?1-roof:1),night,tour.active?(tour.zone==='passage'?'tunnel':tour.zone==='sky'?'city':tour.zone==='touch'?'pitch':'stands'):Math.abs(p.x)<99 && Math.abs(p.z)<102 && p.y<55?(cameras.key==='tunnel'?'tunnel':Math.abs(p.x)>43?'stands':'pitch'):'city',roof,engineer?.active && engineer.metrics.lens==='underground');
+  const realDt=captureMode?1/30:Math.min((now-last)/1000,.09),dt=(photo&&frozen)||session?.paused?0:realDt;last=now;elapsed+=dt;frames++;
+  if(roofTarget!==roof){roof=T.MathUtils.clamp(roof+Math.sign(roofTarget-roof)*Math.min(Math.abs(roofTarget-roof),dt/5.2),0,1);shell.setRoof(roof*roof*(3-2*roof));renderer.shadowMap.needsUpdate=true;}
+  if(engineer?.active){engineer.tick(dt);if(pendingMatch&&engineer.ready){engineer.leave();game.open()}}else if(game.active)game.tick(dt);else cameras.update(session?.paused?0:realDt,photo||cut||!!session);const activeCamera=engineer?.active?engineer.camera:cameras.camera;
   const lensCamera=presentationCamera(activeCamera,realDt);
-  renderer.render(scene,renderCamera(lensCamera));
-  if(frames===1){$('#loading').hidden=true;startPrologue();}
-  requestAnimationFrame(frame);
+  let shot=lensCamera;
+  if(game.active){
+    shot.near=.12;shot.far=2800;shot.updateProjectionMatrix();
+  }
+  if(captureMode){
+    captureCamera.copy(lensCamera,false);
+    captureCamera.clearViewOffset();captureCamera.zoom=1;
+    if(pose){
+      captureCamera.position.fromArray(pose.position);
+      captureCamera.lookAt(...pose.aim);captureCamera.fov=pose.fov;
+      captureCamera.near=T.MathUtils.clamp((captureCamera.position.length()-138)*.017,.12,3);
+    }
+    const [w,h]=captureDimensions();captureCamera.aspect=w/h;captureCamera.updateProjectionMatrix();shot=captureCamera;
+  }
+  const eye=shot.position;
+  city.group.visible=!engineer?.active && !tour.enclosed && (!game.active || eye.y>55);
+  $('#westGate').hidden=!atWestGate();shell.nearby(eye,captureMode);
+  bowl.setDistance(eye.length(),captureMode);const {night,wet}=env(mode,rain,dt,shot,roof,cut,tour.active&&!['sky','stands','touch','suite'].includes(tour.zone),game.lighting);tour.update(dt,night,wet);shell.group.visible=bowl.group.visible= !tour.enclosed && !historic?.visible;shell.setNight(night);city.update(night,wet);bowl.update(elapsed,screen,night);
+  const p=eye;audio.update(wet*(Math.abs(p.x)<38&&Math.abs(p.z)<55&&p.y<55?1-roof:1),night,tour.active?(tour.zone==='passage'?'tunnel':tour.zone==='sky'?'city':tour.zone==='touch'?'pitch':'stands'):Math.abs(p.x)<99 && Math.abs(p.z)<102 && p.y<55?(cameras.key==='tunnel'?'tunnel':Math.abs(p.x)>43?'stands':'pitch'):'city',roof,engineer?.active && engineer.metrics.lens==='underground');
+  renderer.render(scene,renderCamera(shot));
+  if(frames===1){$('#loading').hidden=true;if(!captureMode)startPrologue();}
+  if(!captureMode)requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
+if(captureMode){
+  frame(0);
+  installCapture(pose=>{if(contextLost)throw new Error('WebGL context lost');frame(last+1000/30,pose);},
+    ()=>renderer.compileAsync(scene,engineer?.active?engineer.camera:cameras.camera),(id,pose)=>{
+      tour.go(id);
+      if(pose)cameras.place(new T.Vector3(...pose.position),new T.Vector3(...pose.aim));
+    },()=>interiors().enterField());
+}else requestAnimationFrame(frame);
 // Read-only rendering counters support repeatable local GPU measurements.
 Object.defineProperty(window,'stadiumMetrics',{get:()=>({frames,engineering:engineer?.active?engineer.metrics:null,matchday:game.metrics,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,position:cameras.camera.position.toArray(),zone:tour.active?tour.zone:'',direction:cameras.camera.getWorldDirection(new T.Vector3()).toArray(),memory:{...renderer.info.memory},roof,quality,view:cameras.key,mode,rain})});

@@ -460,6 +460,7 @@ export function engineering(
     floor: new T.Plane(new T.Vector3(0, -1, 0), 27),
     base: new T.Plane(new T.Vector3(0, -1, 0), 6),
   };
+  let rigTime=0;
   let displayed: Venue = 'football',
     rooms = false;
   function tick(dt: number) {
@@ -470,6 +471,7 @@ export function engineering(
     if (assembly === 0) displayed = venue;
     if (!showing || assembly === 0) p = advance(p, target, dt / 40);
     roof = advance(roof, roofTarget, dt / 8);
+    if(Math.abs(split-splitTarget)>.00001)renderer.shadowMap.needsUpdate=true;
     hooks.setRoof(roof);
     split = T.MathUtils.damp(split, splitTarget, 8, dt);
     layers.forEach((l, i) => (l.obj.position.y = home[i].y + l.offset * split));
@@ -495,13 +497,15 @@ export function engineering(
         tiles.setMatrixAt(j, tilePose);
       }
       tiles.instanceMatrix.needsUpdate = true;
+      tiles.computeBoundingSphere();
       priorCover = covered;
     }
     for (const [id, g] of Object.entries(venues)) {
       g.visible = displayed === id && assembly > 0;
       g.position.z = 0;
     }
-    if (venues.concert.visible) venues.concert.userData.lights(performance.now() / 1000);
+    rigTime+=dt;
+    if (venues.concert.visible) venues.concert.userData.lights(rigTime);
     reveal.constant = 20 * smooth(assembly, 0, 1);
     renderer.localClippingEnabled = assembly > 0 && assembly < 1;
     shell.group.children.forEach(
@@ -541,7 +545,10 @@ export function engineering(
       camera.position.z = clamp(camera.position.z, -59, 59);
       camera.lookAt(orbit.target);
     }
-    camera.aspect = renderer.domElement.clientWidth / renderer.domElement.clientHeight;
+    camera.near = lens==='underground' ? .12 : T.MathUtils.clamp(camera.position.length()*.007,.18,2.5);
+    camera.far = lens==='underground' && !transition ? 220 : 3000;
+    const canvas=renderer.domElement;
+    camera.aspect = canvas.width / canvas.height;
     camera.updateProjectionMatrix();
     const phase = (p * 6) % 1,
       stage =

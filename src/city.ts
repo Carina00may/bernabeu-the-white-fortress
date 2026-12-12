@@ -52,7 +52,7 @@ export function buildCity() {
   }
   for(let i=0;i<8500;i++) { tx.fillStyle=rand()>.5?'#ffffff10':'#1518180b'; tx.fillRect(rand()*256,rand()*256,1,1); }
   const tiled = new T.CanvasTexture(tile);
-  tiled.wrapS=tiled.wrapT=T.RepeatWrapping; tiled.repeat.set(36,39); tiled.colorSpace=T.SRGBColorSpace;
+  tiled.anisotropy=8;tiled.wrapS=tiled.wrapT=T.RepeatWrapping; tiled.repeat.set(36,39); tiled.colorSpace=T.SRGBColorSpace;
   const plazaMaterial = mat('#e6e3dc'); plazaMaterial.map=tiled;
   const plaza = new T.Mesh(new T.PlaneGeometry(280,306),plazaMaterial);
   plaza.rotation.x=-Math.PI/2; plaza.position.y=-.085; plaza.receiveShadow=true; group.add(plaza);
@@ -161,11 +161,15 @@ export function buildCity() {
     }
   }
   // Hazy outer neighbourhood fills the skyline beyond the detailed blocks.
+  const skyline:{x:number,z:number,w:number,d:number}[]=[];
   for(let i=0;i<1250;i++){
     const x=range(-2350,2350),z=range(-2350,2350);
     if(Math.abs(x)<821&&Math.abs(z)<838)continue;
     const h=range(11,59),w=range(26,65),d=range(19,53);
-    add(x,h/2-.16,z,w,h,d,choose(palette));
+    const color=choose(palette);
+    if(skyline.some(b=>Math.abs(b.x-x)<(b.w+w)/2+1 && Math.abs(b.z-z)<(b.d+d)/2+1))continue;
+    skyline.push({x,z,w,d});
+    add(x,h/2-.16,z,w,h,d,color);
     add(x,h+.35,z,w+.4,.75,d+.4,'#a79d91');
   }
   const cityFacades=new T.BufferGeometry();
@@ -188,7 +192,7 @@ export function buildCity() {
     }
   }
   const leafTex=new T.CanvasTexture(crownCanvas);leafTex.colorSpace=T.SRGBColorSpace;
-  const leaves=new T.MeshBasicMaterial({map:leafTex,side:T.DoubleSide,alphaTest:.31});
+  const leaves=new T.MeshBasicMaterial({map:leafTex,side:T.DoubleSide,alphaTest:.31,alphaToCoverage:true});
   const crownPlane=new T.PlaneGeometry(1,1);
   function tree(x:number,z:number,scale:number) {
     const h=range(5.5,8.8)*scale;

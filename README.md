@@ -3,7 +3,7 @@
 
 ![黄昏里的银色球场，屋面开口下露出草坪](screenshots/01-exterior.jpg)
 
-[进入在线球场](https://carina00may.github.io/bernabeu-the-white-fortress/)　·　[观看实机主片（MP4）](https://github.com/Carina00may/bernabeu-the-white-fortress/releases/download/v1.0.0/White-Fortress-Landscape.mp4)
+[进入在线球场](https://carina00may.github.io/bernabeu-the-white-fortress/)　·　[观看实机主片（MP4）](https://github.com/Carina00may/bernabeu-the-white-fortress/releases/download/v1.0.1/White-Fortress-Landscape.mp4)
 
 比赛转播通常从草坪开始。这趟参观从街角开始。绕过银色百叶，穿过西侧检票大厅，在顶层看台找一个座位，再下到球场底部看看比赛结束后草坪去了哪里。这是一座用代码搭建、由 AI 辅助开发的数字球场。
 
@@ -52,3 +52,12 @@ npm run preview
 [完整操作指南](docs/visit.md) · [历史与工程资料](docs/references.md) · [参与开发](CONTRIBUTING.md) · [素材许可](ASSET_LICENSES.md)
 
 本项目为独立的非官方球迷创作及 AI 辅助开发的数字交互艺术作品，与皇家马德里足球俱乐部及相关赛事组织不存在官方合作、赞助或授权关系。
+
+## 逐帧录制
+
+启动本地开发服务后运行下列命令。通过 CHROME_PATH 和 FFMPEG 指定浏览器与编码器。每帧推进 1/30 秒，分镜文件记录相机位置、朝向及持续时间。输出为净画面片段与真实交互面板。录制页按 Esc 回到普通参观。
+
+```sh
+node scripts/capture-film.mjs landscape ./footage 1
+node scripts/capture-film.mjs portrait ./footage 18
+```

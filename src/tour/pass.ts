@@ -1,3 +1,4 @@
+import {captureMode} from '../capture';
 import { approvedCaption } from '../integration';
 import { stadiumArt } from './objects';
 import { stops } from './layout';
@@ -20,7 +21,7 @@ export function loadPass(): Pass {
     ].join('.');
   let raw: Partial<Pass> = {};
   try {
-    raw = JSON.parse(localStorage.getItem(key) || '{}') || {};
+    if(!captureMode)raw = JSON.parse(localStorage.getItem(key) || '{}') || {};
   } catch {}
   return {
     name: approvedCaption(String(raw.name || 'Madrid Fan').slice(0, 18)),
@@ -33,6 +34,7 @@ export function loadPass(): Pass {
   };
 }
 export function savePass(p: Pass) {
+  if(captureMode)return;
   try {
     localStorage.setItem(key, JSON.stringify(p));
   } catch {
@@ -93,7 +95,14 @@ export function drawPass(c: HTMLCanvasElement, v: Pass, certificate = false) {
   }
 }
 
+let capturePhotos:string[]=[];
+export function savePhoto(thumbnail:string){
+  const photos=[thumbnail,...readPhotos()].slice(0,6);
+  if(captureMode)capturePhotos=photos;
+  else localStorage.setItem('bernabeu.match.photos',JSON.stringify(photos));
+}
 export function readPhotos(): string[] {
+    if(captureMode)return capturePhotos.slice();
     try {
       const data: unknown = JSON.parse(localStorage.getItem('bernabeu.match.photos') || '[]');
       return Array.isArray(data)
