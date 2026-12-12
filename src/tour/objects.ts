@@ -1,3 +1,4 @@
+import {jersey} from './jersey';
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -260,84 +261,10 @@ export function cup(g: T.Object3D, x: number, y: number, z: number, scale = 1) {
   }
   return o;
 }
-export function shirt(g: T.Object3D, x: number, y: number, z: number, mat: Mat, num: string) {
-  const o = group(g, x, y, z);
-  // Rings around a hollow torso keep the shoulders rounded and the hem open.
-  const vertices: number[] = [],
-    uv: number[] = [],
-    indices: number[] = [],
-    bands = [
-      [-0.36, 0.218, 0.087],
-      [-0.27, 0.216, 0.091],
-      [-0.13, 0.201, 0.098],
-      [0.02, 0.21, 0.108],
-      [0.17, 0.233, 0.117],
-      [0.266, 0.235, 0.105],
-      [0.325, 0.181, 0.084],
-      [0.363, 0.116, 0.069],
-    ];
-  for (let j = 0; j < bands.length; j++) {
-    const [y0, w, d] = bands[j];
-    for (let i = 0; i <= 48; i++) {
-      const u = i / 48,
-        theta = 2 * Math.PI * u,
-        fold = 0.008 * Math.cos(theta * 12 + y0 * 5) + 0.003 * Math.sin(theta * 21 - y0 * 8);
-      const nx = Math.cos(theta),
-        nz = Math.sin(theta);
-      vertices.push(nx * (w + fold), y0 - 0.017 * nz * nz * (j === 0 ? 1 : 0.25), (d + fold) * nz + 0.036);
-      uv.push(u, j / (bands.length - 1));
-      if (i < 48 && j < bands.length - 1) {
-        const k = j * 49 + i;
-        indices.push(k, k + 49, k + 1, k + 1, k + 49, k + 50);
-      }
-    }
-  }
-  const geo = new T.BufferGeometry();
-  geo.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
-  geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
-  geo.setIndex(indices);
-  geo.computeVertexNormals();
-  mesh(o, geo, mat, 0, 0, 0).name='fabric-body';
-  for (const side of [-1, 1]) {
-    const a = new T.Vector3(side * 0.192, 0.262, 0.034),
-      b = new T.Vector3(side * 0.368, 0.106, 0.036),
-      sleeve = mesh(o, new T.CylinderGeometry(0.084, 0.106, a.distanceTo(b), 32, 3, true), mat, 0, 0, 0);
-    sleeve.position.copy(a).lerp(b, 0.5);
-    sleeve.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), b.clone().sub(a).normalize());
-    const cuff = mesh(o, new T.CylinderGeometry(0.085, 0.087, 0.021, 32, 1, true), m.gold, b.x, b.y, b.z);
-    cuff.quaternion.copy(sleeve.quaternion);
-  }
-  const neck = mesh(o, new T.TorusGeometry(0.104, 0.013, 10, 48), m.gold, 0, 0.36, 0.036);
-  neck.rotation.x = Math.PI / 2;
-  neck.scale.y = 0.72;
-  const hem = mesh(o, new T.TorusGeometry(0.217, 0.005, 6, 48), mat, 0, -0.363, 0.036);
-  hem.rotation.x = Math.PI / 2;
-  hem.scale.y = 0.41;
-  disc(o, -0.094, 0.188, 0.149, 0.034, 0.007, 0.034, m.gold).rotation.x = Math.PI / 2;
-  for (const s of [-1, 1]) {
-    tube(
-      o,
-      [
-        [s * 0.225, 0.32, 0.093],
-        [s * 0.3, 0.25, 0.094],
-        [s * 0.39, 0.162, 0.09],
-      ],
-      0.009,
-      m.gold,
-    );
-    tube(
-      o,
-      [
-        [s * 0.18, 0.04, 0.084],
-        [s * 0.142, -0.1, 0.093],
-        [s * 0.155, -0.32, 0.091],
-      ],
-      0.007,
-      mat,
-    );
-  }
-  if (num) sign(o, 0, -0.02, 0.158, 0.21, 0.19, num, '', mat === m.violet ? '#524978' : '#e2ddd1');
-  return o;
+export function shirt(g: T.Object3D, x:number, y:number, z:number, mat:Mat, archive = '') {
+  const garment=group(g,x,y,z);
+  garment.add(jersey(archive==='vintage'?'archive':mat===m.violet?'violet':'white'));
+  return garment;
 }
 export function shoe(g: T.Object3D, x: number, y: number, z: number) {
   const o = group(g, x, y, z);

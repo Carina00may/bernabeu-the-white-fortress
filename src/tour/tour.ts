@@ -1,3 +1,5 @@
+import {kitDisplay} from './kitDisplay';
+import {personaliseJersey} from './jersey';
 import {rainWindow} from './rainWindow';
 import * as T from 'three';
 import { Cameras, views } from '../camera';
@@ -104,6 +106,7 @@ export function createTour(
     noteTime = 0;
   const lastPos = new T.Vector3(),
     objectCenter = new T.Vector3();
+  const kitViewer = kitDisplay(scene,cam);
   let radius = 1.6;
   const doorTargets = new Map<T.Object3D, number>();
   const cabinFloor = () =>
@@ -173,6 +176,7 @@ export function createTour(
     }
   }
   function close() {
+    kitViewer.hide();
     panel.hidden = true;
     open = '';
     window.speechSynthesis?.cancel();
@@ -226,6 +230,7 @@ export function createTour(
     cameras.suspended = true;
     prompt.hidden = true;
     panel.dataset.open = id;
+    panel.classList.toggle('kit-panel',kitViewer.active);
     panel.innerHTML = '<div class="tourTitle"><h3>' + title + '</h3>' + btn('close', '×') + '</div>' + body;
     panel.hidden = false;
   }
@@ -303,21 +308,7 @@ export function createTour(
   setPersonal();
   function personalShirt() {
     const custom = l.actions.find((a) => a.id === 'custom')!.object!;
-    custom.traverse((o) => {
-      if (o instanceof T.Mesh && (o.material === m.cloth || o.material === m.violet))
-        o.material = pass.tone === 'violet' ? m.violet : m.cloth;
-    });
-    const body=custom.getObjectByName('fabric-body') as T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>;
-    if(body.material.userData.personalised){body.material.map?.dispose();body.material.dispose();}
-    const canvas=document.createElement('canvas');canvas.width=2048;canvas.height=768;
-    const ink=canvas.getContext('2d')!,violet=pass.tone==='violet';
-    ink.fillStyle=violet?'#574b72':'#e9e6dc';ink.fillRect(0,0,2048,768);
-    ink.globalAlpha=violet?.08:.35;ink.drawImage(m.cloth.map!.image,0,0,2048,768);ink.globalAlpha=1;
-    ink.translate(512,0);ink.scale(-1,1);ink.textAlign='center';ink.fillStyle=violet?'#f2e8ce':'#1c304c';
-    ink.font='600 47px sans-serif';ink.fillText(pass.name,0,367,380);
-    ink.font='600 188px sans-serif';ink.fillText(pass.number,0,559,335);
-    const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
-    body.material=new T.MeshStandardMaterial({map,roughness:.88});body.material.userData.personalised=true;
+    personaliseJersey(custom,pass.name,pass.number,pass.tone==='violet');
     return custom;
   }
   personalShirt();
@@ -362,6 +353,13 @@ export function createTour(
     heading = cam.getWorldDirection(new T.Vector3()).add(restore);
   }
   function inspectFrame() {
+    if(kitViewer.active){
+      kitViewer.rotate(angle);
+      const distance=Math.max(.54,.50/Math.min(1,cam.aspect))/Math.tan(T.MathUtils.degToRad(cam.fov/2));
+      cam.position.copy(objectCenter).add(new T.Vector3(0,.33,distance));
+      cameras.face(objectCenter);
+      return;
+    }
     const p = objectCenter
       .clone()
       .add(new T.Vector3(Math.sin(angle) * radius, radius * 0.22, Math.cos(angle) * radius));
@@ -377,6 +375,10 @@ export function createTour(
     const size = bounds.getSize(new T.Vector3());
     radius = Math.max(0.44, Math.max(size.x, size.y, size.z) * 1.48);
     angle = Math.atan2(restore!.x - objectCenter.x, restore!.z - objectCenter.z);
+    if(a.id==='kit'){
+      kitViewer.show(a.object,objectCenter);angle=0;
+      cam.fov=32;cam.updateProjectionMatrix();
+    }
     inspectFrame();
     modal(
       'inspect',
@@ -511,6 +513,8 @@ export function createTour(
     );
   }
   function customise() {
+    const item=l.actions.find(a=>a.id==='custom')!;
+    examine({...item,id:'kit'});
     modal(
       'personal',
       '我的参观球衣',

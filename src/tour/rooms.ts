@@ -33,6 +33,9 @@ function display(g: T.Group, x: number, z: number, w: number, d: number, height:
       box(g, x + a * w * 0.49, 0.9 + height / 2, z + b * d * 0.49, 0.018, height, 0.018, m.gold);
 }
 function scarf(g: T.Group, x: number, y: number, z: number) {
+  const textile=group(g,x,y,z);
+  textile.rotation.x=-Math.PI/2;
+  g=textile; x=y=z=0;
   box(g, x, y, z, 0.94, 0.15, 0.035, m.blue);
   for (let i = 0; i < 5; i++) box(g, x - 0.41 + i * 0.2, y, z + 0.019, 0.04, 0.15, 0.009, m.white);
   for (const s of [-1, 1])
@@ -152,6 +155,9 @@ function kits(l: Layout) {
     display(g, x, -5.55, 2.45, 1.35, 2.05);
     l.rect(l.blocks, g, x, -5.55, 2.45, 1.35);
     const top = 2.64;
+    for(const side of [-1,1]) {
+      box(g,x+side*1.02,(.90+top)/2,-5.55,.025,top-.90,.025,m.steel);
+    }
     box(g, x, top, -5.55, 2.09, 0.037, 0.037, m.steel);
     tube(
       g,
@@ -160,22 +166,24 @@ function kits(l: Layout) {
         [x - 0.06, top + 0.04, -5.55],
         [x - 0.08, top - 0.06, -5.55],
         [x, top - 0.13, -5.55],
-        [x - 0.22, top - 0.24, -5.55],
-        [x + 0.23, top - 0.24, -5.55],
-        [x, top - 0.13, -5.55],
+        [x, top - 0.23, -5.55],
+      ],
+      0.009,
+      m.steel,
+    );
+    tube(g,[
+        [x-.18,top-.282,-5.55],
+        [x-.09,top-.253,-5.55],
+        [x,top-.23,-5.55],
+        [x+.09,top-.253,-5.55],
+        [x+.18,top-.282,-5.55],
       ],
       0.012,
       m.gold,
     );
-    const o = shirt(g, x, 2.08, -5.55, i === 2 ? m.violet : m.cloth, '');
-    if(i===0){
-      for(const side of [-1,1]){
-        const lapel=box(o,side*.075,.302,.116,.088,.106,.014,m.cloth,true);lapel.rotation.z=-side*.52;
-        tube(o,[[side*.033,.249,.143],[-side*.034,.223,.147],[side*.033,.196,.152]],.004,m.walnut);
-      }
-    }else if(i===1){for(const side of [-1,1])tube(o,[[side*.113,.352,.089],[side*.063,.305,.128],[0,.262,.147]],.012,m.navy);}
-    shoe(g, x - 0.35, 0.92, -5.42);
-    shoe(g, x - 0.15, 0.92, -5.42);
+    const o = shirt(g, x, 2.08, -5.55, i === 2 ? m.violet : m.cloth, i===0?'vintage':'');
+    shoe(g, x - 0.35, .893, -5.42);
+    shoe(g, x - 0.15, .893, -5.42);
     sign(g, x, 0.58, -4.86, 1.72, 0.34, ['ALGODÓN', 'BLANCO', 'VIOLETA'][i], 'ESTUDIO DE TEJIDO', '#253342');
     l.action(g, x, 1.7, -4.82, 'kit', '近看球衣织物', o, '原创球衣设计研究，展示剪裁、袖口与衣领。');
   }
@@ -183,7 +191,7 @@ function kits(l: Layout) {
   const t = l.solid(g, 3.8, 0.48, 1.4, 1.6, 0.96, 4.2, m.walnut, true);
   football(g, t.position.x, 1.085, 0.4);
   shoe(g, 3.6, 0.97, 1.45);
-  scarf(g, 3.8, 1.07, 2.27);
+  scarf(g, 3.8, .978, 2.27);
   return g;
 }
 function dressing(l: Layout) {
@@ -202,6 +210,8 @@ function dressing(l: Layout) {
       box(o, 0, 2.42, 0, 1.27, 0.022, 0.04, m.lamp);
       box(o, 0, 1.98, 0, 1.39, 0.048, 0.58, m.oak);
       box(o, 0, 1.9, 0, 1.23, 0.029, 0.029, m.steel);
+      tube(o,[[.022,1.90,0],[.012,1.927,0],[-.024,1.922,0],[-.028,1.888,0],[0,1.855,0],[0,1.81,0]],.007,m.steel);
+      tube(o,[[-.18,1.725,0],[-.09,1.783,0],[0,1.81,0],[.09,1.783,0],[.18,1.725,0]],.014,m.oak);
       const kit = shirt(o, 0, 1.44, 0, m.cloth, '');
       sign(o, 0, 2.23, -0.235, 0.85, 0.23, String(i + 1 + (s > 0 ? 7 : 0)).padStart(2, '0'), '', '#363b3d');
       box(o, 0, 0.42, 0.18, 1.36, 0.16, 0.87, m.blue, true);
@@ -249,8 +259,8 @@ function shop(l: Layout) {
   for (let i = 0; i < 3; i++) {
     const x = -3.55 + i * 3.55;
     disc(g, x, 0.12, -5.65, 1.48, 0.24, 1.48, m.walnut);
-    disc(g, x, 0.78, -5.52, 0.047, 1.12, 0.047, m.steel);
-    disc(g, x, 1.90, -5.50, 0.156, 0.09, 0.10, m.walnut);
+    disc(g, x, 1.029, -5.52, 0.035, 1.59, 0.047, m.steel);
+    disc(g, x, 1.844, -5.52, 0.15, 0.05, 0.095, m.walnut);
     const o = shirt(g, x, 1.54, -5.52, i === 1 ? m.violet : m.cloth, '');
     l.rect(l.blocks, g, x, -5.65, 1.48, 1.48);
     l.action(g, x, 1.48, -4.8, i===0?'custom':'kit', i===0?'定制参观球衣':'观察球衣', o);
@@ -270,7 +280,7 @@ function shop(l: Layout) {
   football(g, 0.83, 1.13, -0.39);
   l.action(g, -0.85, 1.23, 0.31, 'model', '旋转微缩伯纳乌', model);
   l.action(g, 0.95, 1.2, 0.31, 'ball', '收藏纪念足球');
-  scarf(g, 1.0, 1.09, -1.1);
+  scarf(g, 1.0, 1.019, -1.1);
   l.action(g, 1, 1.1, -1.76, 'scarf', '领取虚拟围巾');
   l.solid(g, 2.2, 0.54, 5.78, 4.3, 1.08, 1.03, m.oak, true);
   box(g, 2.6, 1.35, 5.78, 0.47, 0.35, 0.07, m.ink);

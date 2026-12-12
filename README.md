@@ -3,7 +3,7 @@
 
 ![黄昏里的银色球场，屋面开口下露出草坪](screenshots/01-exterior.jpg)
 
-[进入在线球场](https://carina00may.github.io/bernabeu-the-white-fortress/)　·　[观看实机主片（MP4）](https://github.com/Carina00may/bernabeu-the-white-fortress/releases/download/v1.0.1/White-Fortress-Landscape.mp4)
+[进入在线球场](https://carina00may.github.io/bernabeu-the-white-fortress/)　·　[观看实机主片（MP4）](https://github.com/Carina00may/bernabeu-the-white-fortress/releases/download/v1.0.2/White-Fortress-Landscape.mp4)
 
 比赛转播通常从草坪开始。这趟参观从街角开始。绕过银色百叶，穿过西侧检票大厅，在顶层看台找一个座位，再下到球场底部看看比赛结束后草坪去了哪里。这是一座用代码搭建、由 AI 辅助开发的数字球场。
 
@@ -24,6 +24,10 @@
 比赛日从空场走到深夜，欧洲之夜采用虚构比赛。可以参加点球挑战，也可以在散场后到雨夜包厢坐一会儿。摄影模式支持冻结、调焦与横竖方三种构图。自定义球衣、票券、参观印章及相册保存在当前浏览器，可下载纪念图。
 
 ![夜场看台与旗帜](screenshots/10-europe.jpg)
+
+在「我的马德里」填写昵称、号码和配色。保存后拖动球衣，或每次旋转 45°，可以从背面读到自己的印字。更衣室、商店和年代展柜共用同一套衣身与袖片网格。
+
+![定制球衣的肩部与背面印字](screenshots/11-jersey.jpg)
 
 ## 操作与运行
 

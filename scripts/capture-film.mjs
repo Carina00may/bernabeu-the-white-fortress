@@ -266,10 +266,14 @@ try {
       if (n === 7) at(vertical ? 42 : 75, () => val("#split", 390));
       if (n === 16) at(vertical ? 105 : 144, () => dest("heritage", "modern"));
       if (n === 23) {
-        at(48, () => p.locator("#visitor").fill("LUNA"));
-        at(90, () => p.locator("#jerseyNo").fill("27"));
-        at(120, () => p.locator("#kitColor").selectOption("violet"));
-        at(156, () => p.locator("[data-tour=personalSave]").click());
+        at(vertical ? 18 : 32, () => p.locator("#visitor").fill("LUNA"));
+        at(vertical ? 42 : 65, () => p.locator("#jerseyNo").fill("27"));
+        at(vertical ? 66 : 94, () => p.locator("#kitColor").selectOption("violet"));
+        at(vertical ? 93 : 125, async () => {
+          await p.locator("[data-tour=personalSave]").click();
+          await p.mouse.move(w*.58,h*.43);
+          await p.mouse.down();
+        });
       }
       if (n === 12)
         at(vertical ? 65 : 100, () => p.locator("[data-tour=card]").click());
@@ -307,7 +311,7 @@ try {
           });
         }
         await p.evaluate(
-          ({ s, n, start, end, total }) => {
+          ({ s, n, start, end, total, vertical }) => {
             for (let i = start; i < end; i++) {
               const t = i / (total - 1),
                 u = t * t * (3 - 2 * t);
@@ -324,11 +328,18 @@ try {
                 el.value = String(Math.round(t * 1000));
                 el.dispatchEvent(new Event("input", { bubbles: true }));
               }
+              if(n===23){
+                const from=vertical?105:146, to=total-(vertical?22:40);
+                const progress=Math.max(0,Math.min(1,(i-from)/(to-from)));
+                const rotation=Math.PI*(.5-.5*Math.cos(Math.PI*progress));
+                const stage=document.querySelector('#stage');
+                stage.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:innerWidth*.58+rotation/.013,clientY:innerHeight*.43}));
+              }
               stadiumCapture.step(pose);
               encode(i);
             }
           },
-          { s, n, start, end, total },
+          { s, n, start, end, total, vertical },
         );
         await p.evaluate(() => drain());
       }

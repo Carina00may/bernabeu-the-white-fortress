@@ -4,7 +4,7 @@
 
 ![The silver stadium seen above the streets](screenshots/01-exterior.jpg)
 
-[Visit the stadium](https://carina00may.github.io/bernabeu-the-white-fortress/) · [Download the showcase film (MP4)](https://github.com/Carina00may/bernabeu-the-white-fortress/releases/download/v1.0.1/White-Fortress-Landscape.mp4)
+[Visit the stadium](https://carina00may.github.io/bernabeu-the-white-fortress/) · [Download the showcase film (MP4)](https://github.com/Carina00may/bernabeu-the-white-fortress/releases/download/v1.0.2/White-Fortress-Landscape.mp4)
 
 A match broadcast begins on the pitch. This visit begins outside. Circle the louvred façade, enter the west gate and follow the route from the dressing room to the stands. The stadium, its rooms and its soundscape are generated in the browser with TypeScript, Three.js, Canvas and Web Audio.
 
@@ -15,6 +15,10 @@ Move the roof and the six pitch trays, descend into the growing chamber, and ins
 ![Below the pitch](screenshots/05-engineering.jpg)
 
 Visit the trophy gallery, try a number on a shirt, or look out of the suite in the rain. The gallery covers milestones through 2024. Matchday follows a fictional game from arrival to departure. There is a penalty challenge and a quieter late-night visit. Save a framed photograph, visitor pass or souvenir locally.
+
+Personalise a shirt in My Madrid, then drag it to inspect the shoulders and read the name and number on the back. The dressing room, textile archive and shop share its connected garment mesh.
+
+![Custom shirt with a printed name and number](screenshots/11-jersey.jpg)
 
 ## Visit and build
 

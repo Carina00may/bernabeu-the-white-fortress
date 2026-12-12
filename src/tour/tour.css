@@ -236,3 +236,13 @@ kbd {
 body.photo #toast {
   display: none;
 }
+
+@media (max-width: 760px) {
+  #tourPanel.kit-panel {
+    top: auto;
+    left: 3%;
+    bottom: 66px;
+    width: min(320px, 88vw);
+    max-height: 31%;
+  }
+}
